@@ -49,6 +49,7 @@
         button:hover { background: var(--secondary); }
         button.secondary { background: #475569; }
         button.whatsapp { background: #16a34a; }
+        button.outlook { background: #0078d4; }
         button.email { background: #dc2626; }
         .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
         .output-box {
@@ -72,7 +73,7 @@
         <p>Head of Purchase & Tech-Driven Pharma Supply Chain Specialist (16+ Years Exp.)</p>
         <span class="badge">📍 Ahmedabad, Gujarat</span>
         <span class="badge">📞 +91 7567977449</span>
-        <span class="badge">✉️ hasmitrathod936@gmail.com</span>
+        <span class="badge">✉️ hasmitrathod936@outlook.com</span>
     </header>
 
     <!-- API Key Setup -->
@@ -143,6 +144,7 @@
         
         <div class="btn-group">
             <button class="secondary" onclick="copyText()">📋 Copy Text</button>
+            <button class="outlook" onclick="sendViaOutlook()">📧 Open in Outlook</button>
             <button class="email" onclick="sendViaGmail()">✉️ Open in Gmail</button>
             <button class="whatsapp" onclick="sendViaWhatsApp()">💬 Send via WhatsApp</button>
         </div>
@@ -150,11 +152,10 @@
 </div>
 
 <script>
-    // Hasmit Rathod's Complete Resume Profile embedded for AI Context
     const RESUME_CONTEXT = `
     Candidate Name: Hasmit N. Rathod (Legal Name: Rathod Hasmitkumar Nareshbhai)
     Location: Gomtipur, Ahmedabad, Gujarat - 380021, India
-    Contact: +91 7567977449 | Email: hasmitrathod936@gmail.com
+    Contact: +91 7567977449 | Email: hasmitrathod936@outlook.com
     LinkedIn: https://www.linkedin.com/in/hasmit-rathod-09002b1b0
     Education: Bachelor of Arts (B.A.), Gujarat University (2014)
     Languages: English, Hindi, Gujarati (Fluent)
@@ -173,7 +174,6 @@
     - Skilled in LLM integration, Prompt Engineering, AI-driven Supply Chain & Cyber Law Compliance.
     `;
 
-    // Load saved API key on startup
     window.onload = () => {
         const savedKey = localStorage.getItem('hasmit_gemini_key');
         if (savedKey) {
@@ -219,7 +219,7 @@
           1) SUBJECT LINE
           2) PROFESSIONAL EMAIL BODY (ready to send)
           3) SHORT WHATSAPP / SMS PITCH (under 60 words, punchy)
-        - Always include his signature with Phone (+91 7567977449), Email (hasmitrathod936@gmail.com), and LinkedIn (www.linkedin.com/in/hasmit-rathod-09002b1b0).
+        - Always include his signature with Phone (+91 7567977449), Email (hasmitrathod936@outlook.com), and LinkedIn (www.linkedin.com/in/hasmit-rathod-09002b1b0).
         `;
 
         try {
@@ -246,6 +246,14 @@
         const text = document.getElementById('aiOutput').innerText;
         navigator.clipboard.writeText(text);
         alert("Draft copy ho gaya hai!");
+    }
+
+    function sendViaOutlook() {
+        const email = document.getElementById('hrEmail').value.trim();
+        const role = document.getElementById('targetRole').value.trim() || "Pharma Purchase / Supply Chain Leadership";
+        const body = encodeURIComponent(document.getElementById('aiOutput').innerText);
+        const subject = encodeURIComponent(`Application for ${role} - Hasmit N. Rathod (16+ Yrs Pharma Exp.)`);
+        window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=${subject}&body=${body}`, '_blank');
     }
 
     function sendViaGmail() {
