@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasmit Rathod | Personal AI Career & Outreach Agent</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #1b76c2;
+            --bg: #f4f7fa;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 950px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0 0 6px 0; font-size: 24px; }
+        header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .badge {
+            display: inline-block; background: rgba(255,255,255,0.2);
+            padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-top: 10px;
+        }
+        .card {
+            background: var(--card); padding: 20px; border-radius: 12px;
+            border: 1px solid var(--border); margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .card h2 { margin-top: 0; font-size: 18px; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+        input, textarea, select {
+            width: 100%; padding: 10px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 14px; margin-bottom: 12px;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        button {
+            background: var(--primary); color: white; border: none; padding: 12px 18px;
+            border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;
+            transition: 0.2s;
+        }
+        button:hover { background: var(--secondary); }
+        button.secondary { background: #475569; }
+        button.whatsapp { background: #16a34a; }
+        button.email { background: #dc2626; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .output-box {
+            background: #f8fafc; border: 1px solid #cbd5e1; padding: 15px;
+            border-radius: 8px; white-space: pre-wrap; font-size: 14px;
+            line-height: 1.6; min-height: 120px;
+        }
+        .status { font-size: 13px; color: #0f766e; font-weight: 600; margin-top: 8px; }
+        .job-links a {
+            display: inline-block; margin: 5px 8px 5px 0; padding: 8px 14px;
+            background: #e0f2fe; color: #0369a1; text-decoration: none;
+            border-radius: 6px; font-size: 13px; font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Hasmit N. Rathod — Personal AI Executive Assistant</h1>
+        <p>Head of Purchase & Tech-Driven Pharma Supply Chain Specialist (16+ Years Exp.)</p>
+        <span class="badge">📍 Ahmedabad, Gujarat</span>
+        <span class="badge">📞 +91 7567977449</span>
+        <span class="badge">✉️ hasmitrathod936@gmail.com</span>
+    </header>
+
+    <!-- API Key Setup -->
+    <div class="card">
+        <h2>🔑 Step 1: AI Brain Setup (Google Gemini API Key)</h2>
+        <p style="font-size:13px; color:#475569; margin-top:0;">
+            Aapki API key sirf aapke browser mein safe rahegi, GitHub par upload nahi hogi. 
+            Free key ke liye <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a> par jayein.
+        </p>
+        <div style="display:flex; gap:10px;">
+            <input type="password" id="apiKey" placeholder="Apni Gemini API Key yahan paste karein (AIzaSy...)" style="margin-bottom:0;">
+            <button onclick="saveKey()">Save Key</button>
+        </div>
+        <div id="keyStatus" class="status"></div>
+    </div>
+
+    <!-- India Pharma Job Portals Quick Search -->
+    <div class="card">
+        <h2>🔍 Step 2: India Pharma HOD / Purchase Vacancies Khojein</h2>
+        <div class="job-links">
+            <a href="https://www.linkedin.com/jobs/search/?keywords=Head%20of%20Purchase%20Pharmaceutical&location=India" target="_blank">LinkedIn Pharma Purchase HOD</a>
+            <a href="https://www.naukri.com/purchase-head-pharmaceutical-jobs" target="_blank">Naukri.com Pharma HOD</a>
+            <a href="https://www.pharmabiz.com/" target="_blank">Pharmabiz Jobs</a>
+            <a href="https://in.indeed.com/jobs?q=Purchase+Head+Pharma&l=India" target="_blank">Indeed India Pharma</a>
+        </div>
+    </div>
+
+    <!-- Main AI Generator -->
+    <div class="card">
+        <h2>🤖 Step 3: AI Job Application & HR Outreach Generator</h2>
+        <div class="grid">
+            <div>
+                <label>Task Select Karein:</label>
+                <select id="taskType">
+                    <option value="job_apply">1. Nayi Job Vacancy ke liye Complete Application (Email + WhatsApp/SMS)</option>
+                    <option value="hr_reply">2. HR ke Email / SMS / Call ka Professional Reply Banayein</option>
+                    <option value="cold_pitch">3. Direct Pharma Company MD / HR ko Cold Outreach Pitch</option>
+                    <option value="interview_prep">4. Is Job ke liye Expected Interview Questions & Answers</option>
+                </select>
+            </div>
+            <div>
+                <label>Target Company / HR Email (Optional):</label>
+                <input type="email" id="hrEmail" placeholder="hr@pharmacompany.com">
+            </div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <label>HR Mobile / WhatsApp Number (Optional - 91 ke saath):</label>
+                <input type="text" id="hrPhone" placeholder="919876543210">
+            </div>
+            <div>
+                <label>Target Role / Department:</label>
+                <input type="text" id="targetRole" placeholder="e.g., Head of Purchase / Supply Chain / Export-Import HOD">
+            </div>
+        </div>
+
+        <label>Job Description, Company Details, ya HR ka Message yahan paste karein:</label>
+        <textarea id="jobDetails" placeholder="Yahan kisi bhi job post ki details, company ka naam, ya HR ka aaya hua message paste karein..."></textarea>
+
+        <button onclick="generateResponse()">✨ AI Se Draft Taiyar Karein</button>
+    </div>
+
+    <!-- Output & Action Panel -->
+    <div class="card">
+        <h2>📤 Step 4: AI Generated Output & Direct Action</h2>
+        <div id="aiOutput" class="output-box">Yahan aapka personalized email, SMS/WhatsApp message, aur action plan dikhega...</div>
+        
+        <div class="btn-group">
+            <button class="secondary" onclick="copyText()">📋 Copy Text</button>
+            <button class="email" onclick="sendViaGmail()">✉️ Open in Gmail</button>
+            <button class="whatsapp" onclick="sendViaWhatsApp()">💬 Send via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hasmit Rathod's Complete Resume Profile embedded for AI Context
+    const RESUME_CONTEXT = `
+    Candidate Name: Hasmit N. Rathod (Legal Name: Rathod Hasmitkumar Nareshbhai)
+    Location: Gomtipur, Ahmedabad, Gujarat - 380021, India
+    Contact: +91 7567977449 | Email: hasmitrathod936@gmail.com
+    LinkedIn: https://www.linkedin.com/in/hasmit-rathod-09002b1b0
+    Education: Bachelor of Arts (B.A.), Gujarat University (2014)
+    Languages: English, Hindi, Gujarati (Fluent)
+    Total Experience: 16+ Years in Pharmaceutical Industry (Purchase HOD, Supply Chain, Warehouse, B2B/C2C Negotiations, NPD, Plant Audits, Export-Import & Distribution).
+    
+    Work History:
+    1. Purchase Head of Department (HOD) - Nevil Pharmaceutical, Ahmedabad (2023 - Present): End-to-end strategic procurement of pharma raw materials, packing materials, APIs; B2B & C2C multi-million deals; AI integration in NPD; physical plant audits; vendor credit cycles.
+    2. Sr. Purchase Manager - Vardhaman Medical Agency, Ahmedabad (2019 - 2023): Corporate inventory mapping, predictive stock deployment, pharma market intelligence, quality compliance, logistics optimization.
+    3. Purchase Executive - Kotak Agency, Ahmedabad (2016 - 2019): Warehouse store inventory & multi-vendor procurement, sensitive pharma shipment packaging & dispatch.
+    4. Store Supervisor - Paras Distributor, Ahmedabad (2012 - 2016): Warehouse logistics, inward/outward stock mapping, digital ledger balances.
+    5. Store Supervisor (Medical Store) - Zydus Cadila, Ahmedabad (2010 - 2012): High-volume medical store inventory, batch codes, drug expiration & regulatory compliance.
+    
+    Certifications & Tech Edge:
+    - Quantum Computing: Algorithms and Limitations Through the Query Model (IIT Kanpur)
+    - Medical Science with Artificial Intelligence (NBEMS, Delhi)
+    - Skilled in LLM integration, Prompt Engineering, AI-driven Supply Chain & Cyber Law Compliance.
+    `;
+
+    // Load saved API key on startup
+    window.onload = () => {
+        const savedKey = localStorage.getItem('hasmit_gemini_key');
+        if (savedKey) {
+            document.getElementById('apiKey').value = savedKey;
+            document.getElementById('keyStatus').innerText = "✅ API Key browser mein saved hai.";
+        }
+    };
+
+    function saveKey() {
+        const key = document.getElementById('apiKey').value.trim();
+        if (!key) return alert("Kripya valid API Key dalein.");
+        localStorage.setItem('hasmit_gemini_key', key);
+        document.getElementById('keyStatus').innerText = "✅ API Key successfully save ho gayi!";
+    }
+
+    async function generateResponse() {
+        const apiKey = localStorage.getItem('hasmit_gemini_key');
+        if (!apiKey) return alert("Pehle Step 1 mein apni Gemini API Key save karein!");
+
+        const taskType = document.getElementById('taskType').value;
+        const targetRole = document.getElementById('targetRole').value;
+        const jobDetails = document.getElementById('jobDetails').value.trim();
+        const outputBox = document.getElementById('aiOutput');
+
+        if (!jobDetails) return alert("Kripya job details ya message paste karein.");
+
+        outputBox.innerText = "⏳ Aapka Personal AI aapke 16+ saal ke Pharma HOD experience ke hisaab se best response taiyar kar raha hai...";
+
+        const prompt = `
+        You are the personal executive AI assistant for Hasmit N. Rathod.
+        Use his exact profile below:
+        ${RESUME_CONTEXT}
+
+        Task Type: ${taskType}
+        Target Role: ${targetRole || 'Senior Pharma Purchase / Supply Chain / HOD Role'}
+        Input / Job Details / HR Message:
+        ${jobDetails}
+
+        Instructions:
+        - Write in crisp, high-impact corporate Indian English suitable for Pharmaceutical Directors, VPs, and HR Heads.
+        - Highlight his 16+ years of Pharma HOD experience (Nevil Pharmaceutical, Vardhaman, Zydus Cadila), B2B/C2C negotiations, plant audits, and unique AI + Supply Chain edge (IIT Kanpur & NBEMS certified).
+        - If Task Type is 'job_apply' or 'cold_pitch', provide:
+          1) SUBJECT LINE
+          2) PROFESSIONAL EMAIL BODY (ready to send)
+          3) SHORT WHATSAPP / SMS PITCH (under 60 words, punchy)
+        - Always include his signature with Phone (+91 7567977449), Email (hasmitrathod936@gmail.com), and LinkedIn (www.linkedin.com/in/hasmit-rathod-09002b1b0).
+        `;
+
+        try {
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }]
+                })
+            });
+
+            const data = await response.json();
+            if (data.error) {
+                outputBox.innerText = "❌ Error: " + data.error.message;
+            } else {
+                outputBox.innerText = data.candidates[0].content.parts[0].text;
+            }
+        } catch (err) {
+            outputBox.innerText = "❌ Network Error: " + err.message;
+        }
+    }
+
+    function copyText() {
+        const text = document.getElementById('aiOutput').innerText;
+        navigator.clipboard.writeText(text);
+        alert("Draft copy ho gaya hai!");
+    }
+
+    function sendViaGmail() {
+        const email = document.getElementById('hrEmail').value.trim();
+        const role = document.getElementById('targetRole').value.trim() || "Pharma Purchase / Supply Chain Leadership";
+        const body = encodeURIComponent(document.getElementById('aiOutput').innerText);
+        const subject = encodeURIComponent(`Application for ${role} - Hasmit N. Rathod (16+ Yrs Pharma Exp.)`);
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`, '_blank');
+    }
+
+    function sendViaWhatsApp() {
+        const phone = document.getElementById('hrPhone').value.replace(/[^0-9]/g, '');
+        const text = encodeURIComponent(document.getElementById('aiOutput').innerText);
+        const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
